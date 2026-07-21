@@ -21,11 +21,8 @@ name_label=tk.Label(welcome_page,text="Enter your name:", font='Calibri 16')
 name_label.pack(padx=10,pady=10)
 name_entry=tk.Entry(master=welcome_page,font='Calibri 16')
 name_entry.pack(padx=10,pady=10)
-cont_button=tk.Button(master=welcome_page,font='Calibri 16', text="Continue", command=lambda: show_page(welcome_page))
+cont_button=tk.Button(master=welcome_page,font='Calibri 16', text="Continue", command=lambda: show_page(quiz_page))
 cont_button.pack(padx=10,pady=10)
-
-# frame for radiobuttons
-radiobutton_frame=tk.Frame(window)
 
 # page 2
 quiz_page=tk.Frame(window)
@@ -38,7 +35,8 @@ questions = [
     "2. What number comes next in the series: 2, 6, 12, 20, 30, ",
     "3. A cube has 6 faces. If you paint all faces and cut it into 27 smaller cubes, how many small cubes will have only one face painted?",
     "4. Rearrange the letters 'CIFAIPC' to form a word.",
-    "5.Which one of the five is least like the other four?"]
+    "5.Which one of the five is least like the other four?"
+    ]
 # correct answers
 answers = [
     "Yes",
@@ -46,11 +44,9 @@ answers = [
     "6",
     "PACIFIC",
     "Snake"
-]
+    ]
 
-user_inputs=[]
 
-entries =[]
 # loop for labels and entries
 for i, question in enumerate(questions):
         row=i*2+2
@@ -59,26 +55,33 @@ for i, question in enumerate(questions):
 
         if question == questions[0]:
             var=StringVar()
-            radio1 = tk.Radiobutton(radiobutton_frame,value ='Yes',text='Yes',variable=var, font = ("Calibri" ,14))
-            radio2 = tk.Radiobutton(radiobutton_frame,value ='No',variable=var,text= 'No', font = ("Calibri" ,14))
+            radio1 = tk.Radiobutton(quiz_page,value ='Yes',text='Yes',variable=var, font = ("Calibri" ,14)).get()
+            radio2 = tk.Radiobutton(quiz_page,value ='No',variable=var,text= 'No', font = ("Calibri" ,14)).get()
             radio1.pack(anchor='w')
             radio2.pack(anchor='w')
-            radiobutton_frame.grid(row=row+1,column=0,padx=10,pady=10)
+
         elif question == questions[4]:
-            entry = ttk.Combobox(quiz_page, values =["Dog","Mouse","Lion","Snake","Elephant"], font='Calibri 14', state='readonly')
+            combobox = ttk.Combobox(quiz_page, values =["Dog","Mouse","Lion","Snake","Elephant"], font='Calibri 14', state='readonly').get()
             entry.grid(row=row+1, column=0, padx=10, pady=10)
         else:
-            entry = tk.Entry(quiz_page,font='Calibri 14')
+            entry = tk.Entry(quiz_page,font='Calibri 14').get()
             entry.grid(row=row+1, column=0, padx=10, pady=10)
 
-entries.append(entry)
-user_inputs.append(entry)
+            user_inputs=[entry,
+                         radio1,          #YOU WERE WORKING ON THIS PART, COMBO BUTTON ISNT HIGHLIGHTED ANYMORE
+                         radio2,
+                         combobox,
+                        ]
 
-submit_button=tk.Button(master=quiz_page,text='Submit', width=10,command =lambda:show_page())
+submit_button=tk.Button(master=quiz_page,text='Submit', width=10,command =lambda:show_page(result_page))
 submit_button.grid(row=11, column=1, padx=10, pady=10)
 
 # page 3
 result_page=tk.Frame(window)
+
+show_page(welcome_page)
+show_page(quiz_page)
+show_page(result_page)
 
 window.mainloop()
 
